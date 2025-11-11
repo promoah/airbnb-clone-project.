@@ -41,6 +41,133 @@ Redis: Used for caching and session management.
 Docker: Containerization tool for consistent development and deployment environments.
 CI/CD Pipelines: Automated pipelines for testing and deploying code changes.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+🗂️ Database Design
+Key Entities and Relationships
+1. Users
+
+Represents individuals who use the platform (both property owners and customers).
+Important Fields:
+
+user_id (Primary Key)
+
+name
+
+email
+
+password_hash
+
+role (e.g., owner, customer)
+
+Relationships:
+
+A user can list multiple properties.
+
+A user can make multiple bookings.
+
+A user can write multiple reviews.
+
+2. Properties
+
+Represents properties listed by users for rent or booking.
+Important Fields:
+
+property_id (Primary Key)
+
+user_id (Foreign Key → Users)
+
+title
+
+description
+
+location
+
+price_per_night
+
+Relationships:
+
+A property belongs to one user (owner).
+
+A property can have multiple bookings.
+
+A property can have multiple reviews.
+
+3. Bookings
+
+Represents reservations made by users for specific properties.
+Important Fields:
+
+booking_id (Primary Key)
+
+user_id (Foreign Key → Users)
+
+property_id (Foreign Key → Properties)
+
+start_date
+
+end_date
+
+total_price
+
+Relationships:
+
+A booking belongs to one user and one property.
+
+A booking can have one related payment.
+
+4. Reviews
+
+Represents feedback left by users for properties.
+Important Fields:
+
+review_id (Primary Key)
+
+user_id (Foreign Key → Users)
+
+property_id (Foreign Key → Properties)
+
+rating
+
+comment
+
+created_at
+
+Relationships:
+
+A review belongs to one user and one property.
+
+5. Payments
+
+Represents transactions for bookings.
+Important Fields:
+
+payment_id (Primary Key)
+
+booking_id (Foreign Key → Bookings)
+
+amount
+
+payment_method
+
+payment_status
+
+transaction_date
+
+Relationships:
+
+A payment belongs to one booking.
+
+Entity Relationships Summary
+
+One User → Many Properties
+
+One User → Many Bookings
+
+One Property → Many Bookings
+
+One Property → Many Reviews
+
+One Booking → One Payment
+------------------------------------------------------------------------------------------------------------------------------------------------------
 👥 Team Roles
 Backend Developer: Responsible for implementing API endpoints, database schemas, and business logic.
 Database Administrator: Manages database design, indexing, and optimizations.
@@ -53,6 +180,7 @@ GraphQL API: Provides a flexible query language for retrieving and manipulating 
 📈 API Documentation Overview
 REST API: Detailed documentation available through the OpenAPI standard, including endpoints for users, properties, bookings, and payments.
 GraphQL API: Provides a flexible query language for retrieving and manipulating data.
+
 📌 Endpoints Overview
 REST API Endpoints
 Users
