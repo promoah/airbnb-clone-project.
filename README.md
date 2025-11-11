@@ -1,4 +1,4 @@
-# airbnb-clone-project.
+# airbnb-clone-project
 🏆 Project Goals
 User Management: Implement a secure system for user registration, authentication, and profile management.
 Property Management: Develop features for property listing creation, updates, and retrieval.
