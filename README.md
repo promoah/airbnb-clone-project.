@@ -177,7 +177,7 @@ QA Engineer: Ensures the backend functionalities are thoroughly tested and meet 
 REST API: Detailed documentation available through the OpenAPI standard, including endpoints for users, properties, bookings, and payments.
 GraphQL API: Provides a flexible query language for retrieving and manipulating data.
 
-📈 API Documentation Overview
+📈 API Security Overview
 REST API: Detailed documentation available through the OpenAPI standard, including endpoints for users, properties, bookings, and payments.
 GraphQL API: Provides a flexible query language for retrieving and manipulating data.
 
